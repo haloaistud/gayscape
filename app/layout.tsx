@@ -1,18 +1,31 @@
-import React, { ReactNode } from 'react';
-import Header from './components/Header';
-import Sidebar from './components/Sidebar';
-import './global.css';
+import type React from "react"
+import type { Metadata } from "next"
+import { GeistSans } from "geist/font/sans"
+import { GeistMono } from "geist/font/mono"
+import { Analytics } from "@vercel/analytics/next"
+import "./globals.css"
 
-interface LayoutProps { children: ReactNode; }
+export const metadata: Metadata = {
+  title: "Gayscape - Your Virtual Queer Community",
+  description:
+    "Connect, create, and celebrate in a safe LGBTQ+ social space with video chat, clubhouses, and community features.",
+  generator: "v0.app",
+  icons: {
+    icon: "/icon.svg",
+  },
+}
 
-const Layout: React.FC<LayoutProps> = ({ children }) => (
-  <div className="app-layout">
-    <Header />
-    <div className="main-content">
-      <Sidebar />
-      <main>{children}</main>
-    </div>
-  </div>
-);
-
-export default Layout;
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html lang="en">
+      <body className={`font-sans antialiased ${GeistSans.variable} ${GeistMono.variable}`}>
+        {children}
+        <Analytics />
+      </body>
+    </html>
+  )
+}
